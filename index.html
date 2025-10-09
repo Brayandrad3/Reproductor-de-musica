@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reproductor de Música</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <input type="radio" id="view-player" name="view" checked class="view-radio">
+    <input type="radio" id="view-playlist" name="view" class="view-radio">
+    
+    <!-- Vista del Reproductor Principal -->
+    <div class="player-view">
+        <div class="music-player">
+            <!-- Header -->
+            <div class="player-header">
+                <div class="now-playing">Reproduciendo</div>
+                <label for="view-playlist" class="playlist-btn">🎵 Todas las  canciones</label>
+            </div>
+
+            <!-- Información de la canción actual -->
+            <div class="song-display">
+                <div class="song-title">Unsayable</div>
+                <div class="artist">Brambles</div>
+            </div>
+            
+            <!-- Portada del álbum -->
+            <div class="album-display">
+                <div class="album-cover">
+                    <img src="img/another love.jpg" alt="Unsayable" class="album-image">
+                    <div class="album-placeholder">Álbum Cover</div>
+                </div>
+            </div>
+            
+            <!-- Barra de progreso -->
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            
+            <!-- Tiempo -->
+            <div class="time-info">
+                <span class="current-time">1:45</span>
+                <span class="total-time">4:30</span>
+            </div>
+            
+            <!-- Controles -->
+            <div class="controls">
+                <button class="control-btn shuffle-btn">🔀</button>
+                <button class="control-btn prev-btn">⏮</button>
+                <button class="control-btn play-btn">▶</button>
+                <button class="control-btn next-btn">⏭</button>
+                <button class="control-btn repeat-btn">🔁</button>
+            </div>
+            
+            <!-- Volumen -->
+            <div class="volume-container">
+                <span class="control-btn volume-icon">🔊</span>
+                <div class="volume-slider">
+                    <div class="volume-level"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vista de Playlist - Mismo diseño que el reproductor -->
+    <div class="playlist-view">
+        <div class="music-player playlist-mode">
+            <!-- Header -->
+            <div class="player-header">
+                <label for="view-player" class="back-btn">← Back</label>
+                <div class="now-playing">Playlist</div>
+                <div class="songs-count">6 songs</div>
+            </div>
+
+            <!-- Lista de canciones en lugar de la portada -->
+            <div class="playlist-container">
+                <div class="songs-list">
+                    <!-- Canción 1 - Actual -->
+                    <div class="song-item active">
+                        <div class="song-number">1</div>
+                        <img src="img/another love.jpg" alt="Unsayable" class="song-thumb">
+                        <div class="song-info">
+                            <div class="song-name">Unsayable</div>
+                            <div class="song-artist">Brambles • 4:30</div>
+                        </div>
+                        <div class="now-playing-indicator">▶</div>
+                    </div>
+
+                    <!-- Canción 2 -->
+                    <div class="song-item">
+                        <div class="song-number">2</div>
+                        <img src="img/ni rico ni pobre.jpg" alt="Memoria" class="song-thumb">
+                        <div class="song-info">
+                            <div class="song-name">Memoria</div>
+                            <div class="song-artist">Brambles • 3:45</div>
+                        </div>
+                        <div class="now-playing-indicator">▶</div>
+                    </div>
+
+                    <!-- Canción 3 -->
+                    <div class="song-item">
+                        <div class="song-number">3</div>
+                        <img src="img/no tiene la culpa.jpeg" alt="Deep Forest" class="song-thumb">
+                        <div class="song-info">
+                            <div class="song-name">Deep Forest</div>
+                            <div class="song-artist">Brambles • 5:20</div>
+                        </div>
+                        <div class="now-playing-indicator">▶</div>
+                    </div>
+
+                    <!-- Canción 4 -->
+                    <div class="song-item">
+                        <div class="song-number">4</div>
+                        <img src="img/ni rico ni pobre.jpg" alt="Silent Echo" class="song-thumb">
+                        <div class="song-info">
+                            <div class="song-name">Silent Echo</div>
+                            <div class="song-artist">Brambles • 4:15</div>
+                        </div>
+                        <div class="now-playing-indicator">▶</div>
+                    </div>
+
+                    <!-- Canción 5 -->
+                    <div class="song-item">
+                        <div class="song-number">5</div>
+                        <img src="img/ni rico ni pobre.jpg" alt="Morning Light" class="song-thumb">
+                        <div class="song-info">
+                            <div class="song-name">Morning Light</div>
+                            <div class="song-artist">Brambles • 3:55</div>
+                        </div>
+                        <div class="now-playing-indicator">▶</div>
+                    </div>
+
+                    <!-- Canción 6 -->
+                    <div class="song-item">
+                        <div class="song-number">6</div>
+                        <img src="img/ni rico ni pobre.jpg" alt="Ocean Waves" class="song-thumb">
+                        <div class="song-info">
+                            <div class="song-name">Ocean Waves</div>
+                            <div class="song-artist">Brambles • 4:40</div>
+                        </div>
+                        <div class="now-playing-indicator">▶</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Barra de progreso (igual que en el reproductor) -->
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            
+            <!-- Tiempo (igual que en el reproductor) -->
+            <div class="time-info">
+                <span class="current-time">1:45</span>
+                <span class="total-time">4:30</span>
+            </div>
+            
+            <!-- Controles (igual que en el reproductor) -->
+            <div class="controls">
+                <button class="control-btn shuffle-btn">🔀</button>
+                <button class="control-btn prev-btn">⏮</button>
+                <button class="control-btn play-btn">▶</button>
+                <button class="control-btn next-btn">⏭</button>
+                <button class="control-btn repeat-btn">🔁</button>
+            </div>
+            
+            <!-- Volumen (igual que en el reproductor) -->
+            <div class="volume-container">
+                <span class="control-btn volume-icon">🔊</span>
+                <div class="volume-slider">
+                    <div class="volume-level"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
