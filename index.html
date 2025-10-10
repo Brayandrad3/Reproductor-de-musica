@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reproductor de Música</title>
+    <!-- Bootstrap Icons-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+    <!-- Estilos -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,7 +21,7 @@
             <!-- Header -->
             <div class="player-header">
                 <div class="now-playing">Reproduciendo</div>
-                <label for="view-playlist" class="playlist-btn">🎵 Todas las  canciones</label>
+                <label for="view-playlist" class="playlist-btn">Todas las  canciones</label>
             </div>
 
             <!-- Información de la canción actual -->
@@ -28,8 +33,8 @@
             <!-- Portada del álbum -->
             <div class="album-display">
                 <div class="album-cover">
-                    <img src="img/another love.jpg" alt="Unsayable" class="album-image">
-                    <div class="album-placeholder">Álbum Cover</div>
+                    <img src="img/Benson_Boone_-_Beautiful_Things.png" alt="Unsayable" class="album-image">
+                    <!-- <div class="album-placeholder">Álbum Cover</div> -->
                 </div>
             </div>
             
@@ -46,16 +51,26 @@
             
             <!-- Controles -->
             <div class="controls">
-                <button class="control-btn shuffle-btn">🔀</button>
-                <button class="control-btn prev-btn">⏮</button>
-                <button class="control-btn play-btn">▶</button>
-                <button class="control-btn next-btn">⏭</button>
-                <button class="control-btn repeat-btn">🔁</button>
+                <button class="control-btn shuffle-btn">
+                    <i class="bi bi-shuffle"></i>
+                </button>
+                <button class="control-btn prev-btn">
+                    <i class="bi bi-skip-start-fill"></i>
+                </button>
+                <button class="control-btn play-btn">
+                    <i class="bi bi-play-fill"></i>
+                </button>
+                <button class="control-btn next-btn">
+                    <i class="bi bi-skip-end-fill"></i>
+                </button>
+                <button class="control-btn repeat-btn">
+                    <i class="bi bi-arrow-repeat"></i>
+                </button>
             </div>
             
             <!-- Volumen -->
             <div class="volume-container">
-                <span class="control-btn volume-icon">🔊</span>
+                <span class="control-btn volume-icon"><i class="bi bi-volume-up"></i></span>
                 <div class="volume-slider">
                     <div class="volume-level"></div>
                 </div>
@@ -79,10 +94,10 @@
                     <!-- Canción 1 - Actual -->
                     <div class="song-item active">
                         <div class="song-number">1</div>
-                        <img src="img/another love.jpg" alt="Unsayable" class="song-thumb">
+                        <img src="img/those-eyes.jpeg" alt="Unsayable" class="song-thumb">
                         <div class="song-info">
-                            <div class="song-name">Unsayable</div>
-                            <div class="song-artist">Brambles • 4:30</div>
+                            <div class="song-name">Those Eyes</div>
+                            <div class="song-artist">New West • 3:41</div>
                         </div>
                         <div class="now-playing-indicator">▶</div>
                     </div>
@@ -157,21 +172,33 @@
             
             <!-- Controles (igual que en el reproductor) -->
             <div class="controls">
-                <button class="control-btn shuffle-btn">🔀</button>
-                <button class="control-btn prev-btn">⏮</button>
-                <button class="control-btn play-btn">▶</button>
-                <button class="control-btn next-btn">⏭</button>
-                <button class="control-btn repeat-btn">🔁</button>
+                <button class="control-btn shuffle-btn">
+                    <i class="bi bi-shuffle"></i>
+                </button>
+                <button class="control-btn prev-btn">
+                    <i class="bi bi-skip-start-fill"></i>
+                </button>
+                <button class="control-btn play-btn">
+                    <i class="bi bi-play-fill"></i>
+                </button>
+                <button class="control-btn next-btn">
+                    <i class="bi bi-skip-end-fill"></i>
+                </button>
+                <button class="control-btn repeat-btn">
+                    <i class="bi bi-arrow-repeat"></i>
+                </button>
             </div>
             
             <!-- Volumen (igual que en el reproductor) -->
             <div class="volume-container">
-                <span class="control-btn volume-icon">🔊</span>
+                <span class="control-btn volume-icon"><i class="bi bi-volume-up"></i></span>
                 <div class="volume-slider">
                     <div class="volume-level"></div>
                 </div>
             </div>
         </div>
     </div>
+
+    <script src="js/app.js"></script>
 </body>
 </html>
