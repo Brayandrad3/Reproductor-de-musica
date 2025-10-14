@@ -81,6 +81,18 @@ function mostrarCancion(indice) {
     
     // Establecemos el volumen del audio
     audio.volume = volumenActual;
+    
+    // IMPORTANTE: Actualizamos la clase "active" en la playlist
+    // Primero quitamos la clase "active" de todos los items
+    var todosLosItems = document.querySelectorAll(".song-item");
+    todosLosItems.forEach(function(item) {
+        item.classList.remove("active");
+    });
+    
+    // Luego agregamos la clase "active" solo al item actual
+    if (todosLosItems[indice]) {
+        todosLosItems[indice].classList.add("active");
+    }
 }
 
 
@@ -118,11 +130,16 @@ function llenarPlaylist() {
             '</div>' +
             '<div class="now-playing-indicator">▶</div>';
         
-        // Agregamos un evento click a cada canción
+        // IMPORTANTE: Agregamos un evento click a cada canción
         // Cuando haces click, cambia la canción actual y la reproduce
         itemCancion.addEventListener("click", function() {
+            // Cambiamos el índice actual
             indiceActual = index;
+            
+            // Actualizamos la interfaz
             mostrarCancion(indiceActual);
+            
+            // Y reproducimos la canción
             reproducir();
         });
         
@@ -293,17 +310,29 @@ function cambiarVolumen(evento) {
 // Esta función conecta todos los botones con sus funciones
 function inicializarBotones() {
     
-    // Botón de reproducir/pausar
-    document.querySelector(".play-btn").addEventListener("click", reproducir);
+    // Botón de reproducir/pausar de la vista principal
+    var botonePlay = document.querySelectorAll(".play-btn");
+    botonePlay.forEach(function(boton) {
+        boton.addEventListener("click", reproducir);
+    });
     
-    // Botón de canción anterior
-    document.querySelector(".prev-btn").addEventListener("click", cancionAnterior);
+    // Botón de canción anterior (hay dos vistas)
+    var botonesAnterior = document.querySelectorAll(".prev-btn");
+    botonesAnterior.forEach(function(boton) {
+        boton.addEventListener("click", cancionAnterior);
+    });
     
-    // Botón de canción siguiente
-    document.querySelector(".next-btn").addEventListener("click", cancionSiguiente);
+    // Botón de canción siguiente (hay dos vistas)
+    var botonesSiguiente = document.querySelectorAll(".next-btn");
+    botonesSiguiente.forEach(function(boton) {
+        boton.addEventListener("click", cancionSiguiente);
+    });
     
-    // Barra de progreso - cuando haces click, cambia el tiempo
-    document.querySelector(".progress-container").addEventListener("click", cambiarProgreso);
+    // Barra de progreso - cuando haces click, cambia el tiempo (hay dos vistas)
+    var barrasProgreso = document.querySelectorAll(".progress-container");
+    barrasProgreso.forEach(function(barra) {
+        barra.addEventListener("click", cambiarProgreso);
+    });
     
     // Evento que se dispara mientras la canción se reproduce
     audio.addEventListener("timeupdate", actualizarProgreso);
@@ -311,6 +340,9 @@ function inicializarBotones() {
     // Cuando termina la canción, reproducimos la siguiente
     audio.addEventListener("ended", cancionSiguiente);
     
-    // Barra de volumen
-    document.querySelector(".volume-slider").addEventListener("click", cambiarVolumen);
+    // Barra de volumen (hay dos vistas)
+    var barrasVolumen = document.querySelectorAll(".volume-slider");
+    barrasVolumen.forEach(function(barra) {
+        barra.addEventListener("click", cambiarVolumen);
+    });
 }

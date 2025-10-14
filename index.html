@@ -12,29 +12,57 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <input type="radio" id="view-player" name="view" checked class="view-radio">
+    <!-- Radio inputs para controlar qué vista se muestra -->
+    <input type="radio" id="view-welcome" name="view" checked class="view-radio">
+    <input type="radio" id="view-player" name="view" class="view-radio">
     <input type="radio" id="view-playlist" name="view" class="view-radio">
     
-    <!-- Vista del Reproductor Principal -->
+    <!-- ============================================ -->
+    <!-- VISTA DE BIENVENIDA -->
+    <!-- ============================================ -->
+    <div class="welcome-view">
+        <div class="welcome-container">
+            <div class="welcome-content">
+                <i class="bi bi-music-note-beamed welcome-icon"></i>
+                <h1>Mi Reproductor de Música</h1>
+                <p>Disfruta tus canciones favoritas</p>
+                
+                <div class="welcome-buttons">
+                    <label for="view-player" class="welcome-btn btn-primary">
+                        <i class="bi bi-play-circle"></i> Reproducir
+                    </label>
+                    <label for="view-playlist" class="welcome-btn btn-secondary">
+                        <i class="bi bi-list-ul"></i> Ver Lista
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- VISTA DEL REPRODUCTOR PRINCIPAL -->
+    <!-- ============================================ -->
     <div class="player-view">
         <div class="music-player">
             <!-- Header -->
             <div class="player-header">
+                <label for="view-welcome" class="home-btn">
+                    <i class="bi bi-house-fill"></i>
+                </label>
                 <div class="now-playing">Reproduciendo</div>
-                <label for="view-playlist" class="playlist-btn">Todas las  canciones</label>
+                <label for="view-playlist" class="playlist-btn">Playlist</label>
             </div>
 
             <!-- Información de la canción actual -->
             <div class="song-display">
-                <div class="song-title">Unsayable</div>
-                <div class="artist">Brambles</div>
+                <div class="song-title">Cargando...</div>
+                <div class="artist">Artista</div>
             </div>
             
             <!-- Portada del álbum -->
             <div class="album-display">
                 <div class="album-cover">
-                    <img src="img/Benson_Boone_-_Beautiful_Things.png" alt="Unsayable" class="album-image">
-                    <!-- <div class="album-placeholder">Álbum Cover</div> -->
+                    <img src="img/Benson_Boone_-_Beautiful_Things.png" alt="Album" class="album-image">
                 </div>
             </div>
             
@@ -45,8 +73,8 @@
             
             <!-- Tiempo -->
             <div class="time-info">
-                <span class="current-time">1:45</span>
-                <span class="total-time">4:30</span>
+                <span class="current-time">0:00</span>
+                <span class="total-time">0:00</span>
             </div>
             
             <!-- Controles -->
@@ -78,99 +106,39 @@
         </div>
     </div>
 
-    <!-- Vista de Playlist - Mismo diseño que el reproductor -->
+    <!-- ============================================ -->
+    <!-- VISTA DE PLAYLIST -->
+    <!-- ============================================ -->
     <div class="playlist-view">
         <div class="music-player playlist-mode">
             <!-- Header -->
             <div class="player-header">
-                <label for="view-player" class="back-btn">← Back</label>
+                <label for="view-welcome" class="home-btn">
+                    <i class="bi bi-house-fill"></i>
+                </label>
                 <div class="now-playing">Playlist</div>
-                <div class="songs-count">6 songs</div>
+                <div class="songs-count">0 songs</div>
             </div>
 
-            <!-- Lista de canciones en lugar de la portada -->
+            <!-- Lista de canciones -->
             <div class="playlist-container">
                 <div class="songs-list">
-                    <!-- Canción 1 - Actual -->
-                    <div class="song-item active">
-                        <div class="song-number">1</div>
-                        <img src="img/those-eyes.jpeg" alt="Unsayable" class="song-thumb">
-                        <div class="song-info">
-                            <div class="song-name">Those Eyes</div>
-                            <div class="song-artist">New West • 3:41</div>
-                        </div>
-                        <div class="now-playing-indicator">▶</div>
-                    </div>
-
-                    <!-- Canción 2 -->
-                    <div class="song-item">
-                        <div class="song-number">2</div>
-                        <img src="img/ni rico ni pobre.jpg" alt="Memoria" class="song-thumb">
-                        <div class="song-info">
-                            <div class="song-name">Memoria</div>
-                            <div class="song-artist">Brambles • 3:45</div>
-                        </div>
-                        <div class="now-playing-indicator">▶</div>
-                    </div>
-
-                    <!-- Canción 3 -->
-                    <div class="song-item">
-                        <div class="song-number">3</div>
-                        <img src="img/no tiene la culpa.jpeg" alt="Deep Forest" class="song-thumb">
-                        <div class="song-info">
-                            <div class="song-name">Deep Forest</div>
-                            <div class="song-artist">Brambles • 5:20</div>
-                        </div>
-                        <div class="now-playing-indicator">▶</div>
-                    </div>
-
-                    <!-- Canción 4 -->
-                    <div class="song-item">
-                        <div class="song-number">4</div>
-                        <img src="img/ni rico ni pobre.jpg" alt="Silent Echo" class="song-thumb">
-                        <div class="song-info">
-                            <div class="song-name">Silent Echo</div>
-                            <div class="song-artist">Brambles • 4:15</div>
-                        </div>
-                        <div class="now-playing-indicator">▶</div>
-                    </div>
-
-                    <!-- Canción 5 -->
-                    <div class="song-item">
-                        <div class="song-number">5</div>
-                        <img src="img/ni rico ni pobre.jpg" alt="Morning Light" class="song-thumb">
-                        <div class="song-info">
-                            <div class="song-name">Morning Light</div>
-                            <div class="song-artist">Brambles • 3:55</div>
-                        </div>
-                        <div class="now-playing-indicator">▶</div>
-                    </div>
-
-                    <!-- Canción 6 -->
-                    <div class="song-item">
-                        <div class="song-number">6</div>
-                        <img src="img/ni rico ni pobre.jpg" alt="Ocean Waves" class="song-thumb">
-                        <div class="song-info">
-                            <div class="song-name">Ocean Waves</div>
-                            <div class="song-artist">Brambles • 4:40</div>
-                        </div>
-                        <div class="now-playing-indicator">▶</div>
-                    </div>
+                    <!-- Las canciones se cargarán aquí con JavaScript -->
                 </div>
             </div>
             
-            <!-- Barra de progreso (igual que en el reproductor) -->
+            <!-- Barra de progreso -->
             <div class="progress-container">
                 <div class="progress-bar"></div>
             </div>
             
-            <!-- Tiempo (igual que en el reproductor) -->
+            <!-- Tiempo -->
             <div class="time-info">
-                <span class="current-time">1:45</span>
-                <span class="total-time">4:30</span>
+                <span class="current-time">0:00</span>
+                <span class="total-time">0:00</span>
             </div>
             
-            <!-- Controles (igual que en el reproductor) -->
+            <!-- Controles -->
             <div class="controls">
                 <button class="control-btn shuffle-btn">
                     <i class="bi bi-shuffle"></i>
@@ -189,7 +157,7 @@
                 </button>
             </div>
             
-            <!-- Volumen (igual que en el reproductor) -->
+            <!-- Volumen -->
             <div class="volume-container">
                 <span class="control-btn volume-icon"><i class="bi bi-volume-up"></i></span>
                 <div class="volume-slider">
