@@ -1,348 +1,156 @@
-// ============================================
-// VARIABLES GLOBALES
-// ============================================
-// Aquí guardamos todas las canciones que trae el JSON
-var canciones = [];
+// Selección de elementos principales del reproductor
+const caratula = document.querySelector(".imagen");
+const titulo = document.querySelector(".titulo");
+const tiempo = document.querySelector(".duracion");
+const reproductor = document.querySelector("#reproductor");
 
-// Índice que controla cuál canción estamos reproduciendo
-// Comienza en 0 (la primera canción)
-var indiceActual = 0;
+// Botones de control
+const Btnsiguiente = document.querySelector("#next");
+const Btnanterior = document.querySelector("#back");
+const Btnplay = document.querySelector("#circulo");
 
-// Variable para controlar si está reproduciéndose o pausado
-var estaReproduciendo = false;
+let canciones = []; // Array donde se guardan las canciones
+let indice = 0;    // Índice de la canción actual
 
-// Variable para controlar el volumen
-var volumenActual = 0.7;
-
-// Creamos el elemento de audio que será nuestro reproductor
-var audio = new Audio();
-
-
-// ============================================
-// FUNCIÓN PRINCIPAL - Se ejecuta al cargar
-// ============================================
-// Este evento espera a que todo el HTML esté cargado
-document.addEventListener("DOMContentLoaded", function() {
-    
-    // Traemos el JSON con fetch (igual que en tu proyecto de personajes)
+// Cargar las canciones desde el JSON al iniciar la página
+document.addEventListener("DOMContentLoaded", () => {
     fetch("canciones.json")
-    
-    // Convertimos el archivo de string a objetos JavaScript (igual que en personajes.json)
-    .then(function(response) {
-        return response.json();
-    })
-    
-    // Aquí trabajamos con los datos
-    .then(function(data) {
-        
-        // Guardamos todas las canciones en nuestro array
-        canciones = data;
-        
-        // Mostramos la primera canción en la interfaz
-        mostrarCancion(indiceActual);
-        
-        // Llenamos la lista de canciones (como la tabla de personajes)
-        llenarPlaylist();
-    })
-    
-    // Si hay error, lo mostramos en la consola
-    .catch(function(error) {
-        console.log("Error al cargar las canciones: ", error);
-    });
-    
-    // Inicializamos todos los botones y eventos
-    inicializarBotones();
+        .then(response => response.json())
+        .then(data => {
+            canciones = data;
+            mostrarCanciones(indice); // Mostrar primera canción
+        })
+        .catch(error => {
+            console.error("Error al cargar el JSON:", error)
+        })
 });
 
+// Función para mostrar la canción según el índice
+function mostrarCanciones(indice) {
+    const cancion = canciones[indice];
 
-// ============================================
-// FUNCIÓN: Mostrar una canción en la interfaz
-// ============================================
-// Esta función recibe un índice y actualiza toda la información
-function mostrarCancion(indice) {
-    
-    // Guardamos la canción actual en una variable
-    var cancionActual = canciones[indice];
-    
-    // Actualizamos el título de la canción en la interfaz
-    document.querySelector(".song-title").innerHTML = cancionActual.nombre;
-    
-    // Actualizamos el nombre del artista
-    document.querySelector(".artist").innerHTML = cancionActual.artista;
-    
-    // Actualizamos la portada del álbum
-    document.querySelector(".album-image").src = cancionActual.portada;
-    
-    // Actualizamos la duración total
-    document.querySelector(".total-time").innerHTML = cancionActual.duración;
-    
-    // Configuramos el audio con la ruta del archivo MP3
-    audio.src = cancionActual.cancion;
-    
-    // Establecemos el volumen del audio
-    audio.volume = volumenActual;
-    
-    // IMPORTANTE: Actualizamos la clase "active" en la playlist
-    // Primero quitamos la clase "active" de todos los items
-    var todosLosItems = document.querySelectorAll(".song-item");
-    todosLosItems.forEach(function(item) {
-        item.classList.remove("active");
-    });
-    
-    // Luego agregamos la clase "active" solo al item actual
-    if (todosLosItems[indice]) {
-        todosLosItems[indice].classList.add("active");
+    caratula.innerHTML = `<img src=${cancion.portada} alt=${cancion.nombre}>`;
+
+    titulo.innerHTML = `<h2>${cancion.nombre}</h2><p>${cancion.artista}</p>`;
+
+    tiempo.innerHTML = `<p>0:00</p><p>${cancion.duracion}</p>`;
+
+    reproductor.src = cancion.cancion;
+}
+
+// Control de botón siguiente
+Btnsiguiente.addEventListener('click', () => {
+    indice = (indice === canciones.length - 1) ? 0 : indice + 1;
+    mostrarCanciones(indice);
+    reproducir();
+});
+
+// Control de botón anterior
+Btnanterior.addEventListener('click', () => {
+    indice = (indice === 0) ? canciones.length - 1 : indice - 1;
+    mostrarCanciones(indice);
+    reproducir();
+});
+
+// Control de botón play/pausa
+Btnplay.addEventListener("click", () => {
+    if (reproductor.paused) {
+        reproducir();
+    } else {
+        pausar();
     }
-}
+});
 
-
-// ============================================
-// FUNCIÓN: Llenar la lista de canciones
-// ============================================
-// Esta función es como mostrarTabla() de tu proyecto de personajes
-function llenarPlaylist() {
-    
-    // Obtenemos el contenedor donde irán las canciones
-    var contenedorLista = document.querySelector(".songs-list");
-    
-    // Vaciamos la lista (por si había algo antes)
-    contenedorLista.innerHTML = "";
-    
-    // Recorremos cada canción del array (como el forEach de personajes)
-    canciones.forEach(function(cancion, index) {
-        
-        // Creamos un div para cada canción (como creaban tr en personajes)
-        var itemCancion = document.createElement("div");
-        itemCancion.className = "song-item";
-        
-        // Si esta es la canción actual, le agregamos la clase "active"
-        if (index === indiceActual) {
-            itemCancion.className = "song-item active";
-        }
-        
-        // Agregamos el contenido HTML de cada canción
-        itemCancion.innerHTML = 
-            '<div class="song-number">' + (index + 1) + '</div>' +
-            '<img src="' + cancion.portada + '" alt="' + cancion.nombre + '" class="song-thumb">' +
-            '<div class="song-info">' +
-                '<div class="song-name">' + cancion.nombre + '</div>' +
-                '<div class="song-artist">' + cancion.artista + ' • ' + cancion.duración + '</div>' +
-            '</div>' +
-            '<div class="now-playing-indicator">▶</div>';
-        
-        // IMPORTANTE: Agregamos un evento click a cada canción
-        // Cuando haces click, cambia la canción actual y la reproduce
-        itemCancion.addEventListener("click", function() {
-            // Cambiamos el índice actual
-            indiceActual = index;
-            
-            // Actualizamos la interfaz
-            mostrarCancion(indiceActual);
-            
-            // Y reproducimos la canción
-            reproducir();
-        });
-        
-        // Agregamos el item a la lista
-        contenedorLista.appendChild(itemCancion);
-    });
-    
-    // Actualizamos el contador de canciones
-    document.querySelector(".songs-count").innerHTML = canciones.length + " songs";
-}
-
-
-// ============================================
-// FUNCIÓN: Reproducir o pausar
-// ============================================
-// Esta función controla si la canción está sonando o pausada
+// Funciones de reproducción y pausa
 function reproducir() {
-    
-    // Si está reproduciéndose, la pausamos
-    if (estaReproduciendo) {
-        audio.pause();
-        estaReproduciendo = false;
-        // Cambiamos el icono del botón a play
-        document.querySelector(".play-btn i").className = "bi bi-play-fill";
-    } 
-    // Si está pausada, la reproducimos
-    else {
-        audio.play();
-        estaReproduciendo = true;
-        // Cambiamos el icono del botón a pause
-        document.querySelector(".play-btn i").className = "bi bi-pause-fill";
-    }
+    reproductor.play();
+    Btnplay.innerHTML = `<i class="bi bi-pause-fill"></i>`;
 }
 
-
-// ============================================
-// FUNCIÓN: Canción anterior
-// ============================================
-// Esta función va a la canción anterior (como el botón prev del proyecto de personajes)
-function cancionAnterior() {
-    
-    // Si estamos en la primera canción (índice 0)
-    if (indiceActual === 0) {
-        // Volvemos a la última canción
-        indiceActual = canciones.length - 1;
-    } 
-    // Si no estamos al inicio
-    else {
-        // Restamos 1 al índice
-        indiceActual = indiceActual - 1;
-    }
-    
-    // Mostramos la nueva canción
-    mostrarCancion(indiceActual);
-    
-    // Y la reproducimos
-    reproducir();
+function pausar() {
+    reproductor.pause();
+    Btnplay.innerHTML = `<i class="bi bi-caret-right-fill">`;
 }
 
+// Botón de la biblioteca de canciones
+const btnLibrary = document.querySelector("#libreria");
+const listaContainer = document.querySelector(".lista-canciones");
+const elementosMusica = [
+    document.querySelector(".imagen"),
+    document.querySelector(".cancion"),
+    document.querySelector(".botones")
+];
 
-// ============================================
-// FUNCIÓN: Canción siguiente
-// ============================================
-// Esta función va a la canción siguiente (como el botón next del proyecto de personajes)
-function cancionSiguiente() {
-    
-    // Si estamos en la última canción
-    if (indiceActual === canciones.length - 1) {
-        // Volvemos a la primera
-        indiceActual = 0;
-    } 
-    // Si no estamos al final
-    else {
-        // Sumamos 1 al índice
-        indiceActual = indiceActual + 1;
-    }
-    
-    // Mostramos la nueva canción
-    mostrarCancion(indiceActual);
-    
-    // Y la reproducimos
-    reproducir();
-}
+// Mostrar lista de canciones al hacer clic en biblioteca
+btnLibrary.addEventListener("click", () => {
+    // Ocultar los elementos del reproductor
+    elementosMusica.forEach(el => el.style.display = "none");
 
+    // Mostrar contenedor de lista
+    listaContainer.style.display = "block";
+    listaContainer.innerHTML = "";
 
-// ============================================
-// FUNCIÓN: Cambiar el progreso de la canción
-// ============================================
-// Esta función permite hacer click en la barra de progreso para ir a otra parte
-function cambiarProgreso(evento) {
-    
-    // Obtenemos el contenedor de la barra de progreso
-    var contenedor = evento.currentTarget;
-    
-    // Obtenemos la posición del contenedor en la pantalla
-    var rect = contenedor.getBoundingClientRect();
-    
-    // Calculamos dónde hizo click el usuario (0 a 1)
-    var posicion = (evento.clientX - rect.left) / rect.width;
-    
-    // Si la canción tiene duración
-    if (audio.duration) {
-        // Cambiamos el tiempo actual de la canción
-        audio.currentTime = posicion * audio.duration;
-    }
-}
+    // Crear elementos de cada canción
+    canciones.forEach((cancion, i) => {
+        const item = document.createElement("div");
+        item.classList.add("item-cancion");
 
+        item.innerHTML = `
+            <div class="info">
+                <span class="titulo">${cancion.nombre}</span>
+                <span class="artista">${cancion.artista}</span>
+            </div>
+            <span class="duracion">${cancion.duracion}</span>
+        `;
 
-// ============================================
-// FUNCIÓN: Actualizar la barra de progreso
-// ============================================
-// Esta función se ejecuta constantemente mientras suena la canción
-function actualizarProgreso() {
-    
-    // Si la canción tiene duración
-    if (audio.duration) {
-        
-        // Calculamos el porcentaje de la canción que ya se reprodujo
-        var porcentaje = (audio.currentTime / audio.duration) * 100;
-        
-        // Actualizamos el ancho de la barra de progreso
-        document.querySelector(".progress-bar").style.width = porcentaje + "%";
-        
-        // Calculamos los minutos actuales
-        var minutos = Math.floor(audio.currentTime / 60);
-        
-        // Calculamos los segundos actuales
-        var segundos = Math.floor(audio.currentTime % 60);
-        
-        // Agregamos un 0 si los segundos son menores a 10 (para que se vea "1:05" en lugar de "1:5")
-        var segundosFormato = segundos < 10 ? "0" + segundos : segundos;
-        
-        // Actualizamos el tiempo actual mostrado
-        document.querySelector(".current-time").innerHTML = minutos + ":" + segundosFormato;
-    }
-}
+        listaContainer.appendChild(item);
 
+        // Reproducir canción al hacer clic en la lista
+        item.addEventListener("click", () => {
+            indice = i;
+            mostrarCanciones(indice);
+            reproducir();
 
-// ============================================
-// FUNCIÓN: Cambiar el volumen
-// ============================================
-// Esta función permite hacer click en la barra de volumen
-function cambiarVolumen(evento) {
-    
-    // Obtenemos la barra de volumen
-    var slider = evento.currentTarget;
-    
-    // Obtenemos la posición de la barra
-    var rect = slider.getBoundingClientRect();
-    
-    // Calculamos dónde hizo click (0 a 1)
-    var posicion = (evento.clientX - rect.left) / rect.width;
-    
-    // Nos aseguramos que la posición esté entre 0 y 1
-    volumenActual = Math.max(0, Math.min(1, posicion));
-    
-    // Cambiamos el volumen del audio
-    audio.volume = volumenActual;
-    
-    // Actualizamos el ancho de la barra de volumen
-    document.querySelector(".volume-level").style.width = (volumenActual * 100) + "%";
-}
-
-
-// ============================================
-// FUNCIÓN: Inicializar todos los botones
-// ============================================
-// Esta función conecta todos los botones con sus funciones
-function inicializarBotones() {
-    
-    // Botón de reproducir/pausar de la vista principal
-    var botonePlay = document.querySelectorAll(".play-btn");
-    botonePlay.forEach(function(boton) {
-        boton.addEventListener("click", reproducir);
+            // Volver a mostrar el reproductor
+            elementosMusica.forEach(el => el.style.display = "flex");
+            listaContainer.style.display = "none";
+        });
     });
-    
-    // Botón de canción anterior (hay dos vistas)
-    var botonesAnterior = document.querySelectorAll(".prev-btn");
-    botonesAnterior.forEach(function(boton) {
-        boton.addEventListener("click", cancionAnterior);
-    });
-    
-    // Botón de canción siguiente (hay dos vistas)
-    var botonesSiguiente = document.querySelectorAll(".next-btn");
-    botonesSiguiente.forEach(function(boton) {
-        boton.addEventListener("click", cancionSiguiente);
-    });
-    
-    // Barra de progreso - cuando haces click, cambia el tiempo (hay dos vistas)
-    var barrasProgreso = document.querySelectorAll(".progress-container");
-    barrasProgreso.forEach(function(barra) {
-        barra.addEventListener("click", cambiarProgreso);
-    });
-    
-    // Evento que se dispara mientras la canción se reproduce
-    audio.addEventListener("timeupdate", actualizarProgreso);
-    
-    // Cuando termina la canción, reproducimos la siguiente
-    audio.addEventListener("ended", cancionSiguiente);
-    
-    // Barra de volumen (hay dos vistas)
-    var barrasVolumen = document.querySelectorAll(".volume-slider");
-    barrasVolumen.forEach(function(barra) {
-        barra.addEventListener("click", cambiarVolumen);
-    });
+});
+
+// Botón Home para volver al reproductor
+const btnHome = document.querySelector("#home");
+btnHome.addEventListener("click", () => {
+    elementosMusica.forEach(el => el.style.display = "flex");
+    listaContainer.style.display = "none";
+});
+
+// Barra de progreso del audio
+const audio = document.getElementById("reproductor");
+const barra = document.getElementById("barra-progreso");
+const tiempoActual = document.getElementById("tiempo-actual");
+const tiempoTotal = document.getElementById("tiempo-total");
+
+// Actualizar duración total al cargar el audio
+audio.addEventListener("loadedmetadata", () => {
+    barra.max = audio.duration;
+    tiempoTotal.textContent = formatearTiempo(audio.duration);
+});
+
+// Actualizar barra y tiempo actual mientras se reproduce
+audio.addEventListener("timeupdate", () => {
+    barra.value = audio.currentTime;
+    tiempoActual.textContent = formatearTiempo(audio.currentTime);
+});
+
+// Cambiar posición de reproducción al mover la barra
+barra.addEventListener("input", () => {
+    audio.currentTime = barra.value;
+});
+
+// Función para formatear segundos a mm:ss
+function formatearTiempo(segundos) {
+    const min = Math.floor(segundos / 60);
+    const seg = Math.floor(segundos % 60);
+    return `${min}:${seg < 10 ? "0" + seg : seg}`;
 }

@@ -3,7 +3,7 @@
         "id": 1,
         "nombre": "Those Eyes",
         "artista": "New West",
-        "duración": "3:40",
+        "duracion": "3:40",
         "portada": "img/caratulas/those-eyes.jpeg",
         "cancion": "mp3/Those-Eyes.mp3"
     },
@@ -11,7 +11,7 @@
         "id": 3,
         "nombre": "Die With A Smile",
         "artista": "Lady Gaga - Bruno Mars",
-        "duración": "6:18",
+        "duracion": "6:18",
         "portada": "img/caratulas/beautiful-things.png",
         "cancion": "mp3/Beautiful_Things.mp3"
     },
@@ -19,7 +19,7 @@
         "id": 2,
         "nombre": "Baile Inolvidable",
         "artista": "Bad Bunny",
-        "duración": "6:18",
+        "duracion": "6:18",
         "portada": "img/caratulas/baile-inolvidable.jpg",
         "cancion": "mp3/baile-inolvidable.mp3"
     }
