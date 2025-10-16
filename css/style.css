@@ -181,7 +181,7 @@ body {
 
 /* Elementos de cada canción de la lista */
 .item-cancion {
-    display: grid;
+    display: flex;
     align-items: center;
     padding: 10px 15px;
     border-radius: 8px;
@@ -192,6 +192,7 @@ body {
 .item-cancion:hover { background-color: #f0f0f0; }
 
 .item-cancion .info {
+    width: 80%;
     display: flex;
     flex-direction: column;
     margin-left: 10px;
@@ -200,7 +201,12 @@ body {
 .item-cancion .info .titulo { font-size: 14px; font-weight: 600; color: #111; }
 .item-cancion .info .artista { font-size: 12px; color: #777; }
 
-.item-cancion .duracion { font-size: 12px; color: #777; text-align: right; }
+.item-cancion .duracion { 
+    width: 10%;
+    font-size: 12px; 
+    color: #777; 
+    text-align: right;
+}
 
 /* Estilo para la canción activa */
 .item-cancion.activa {

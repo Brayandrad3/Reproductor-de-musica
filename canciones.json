@@ -8,19 +8,51 @@
         "cancion": "mp3/Those-Eyes.mp3"
     },
     {
-        "id": 3,
-        "nombre": "Die With A Smile",
-        "artista": "Lady Gaga - Bruno Mars",
-        "duracion": "6:18",
+        "id": 2,
+        "nombre": "Beautiful Things",
+        "artista": "Benson Boone",
+        "duracion": "3:12",
         "portada": "img/caratulas/beautiful-things.png",
         "cancion": "mp3/Beautiful_Things.mp3"
     },
     {
-        "id": 2,
+        "id": 3,
         "nombre": "Baile Inolvidable",
         "artista": "Bad Bunny",
         "duracion": "6:18",
         "portada": "img/caratulas/baile-inolvidable.jpg",
         "cancion": "mp3/baile-inolvidable.mp3"
+    },
+    {
+        "id": 4,
+        "nombre": "Sleep On The Floor",
+        "artista": "The Lumineers",
+        "duracion": "4:45",
+        "portada": "img/caratulas/sleep-on-the-floor.jpeg",
+        "cancion": "mp3/The Lumineers - Sleep On The Floor (Official Video).mp3"
+    },
+    {
+        "id": 5,
+        "nombre": "Genesis",
+        "artista": "Justice",
+        "duracion": "3:55",
+        "portada": "img/caratulas/genesis.jpeg",
+        "cancion": "mp3/Justice - Genesis -  (Official Audio).mp3"
+    },
+    {
+        "id": 6,
+        "nombre": "The Night We Met",
+        "artista": "Lord Huron",
+        "duracion": "3:28",
+        "portada": "img/caratulas/the-night-we-met.jpeg",
+        "cancion": "mp3/Lord Huron - The Night We Met (Official Audio).mp3"
+    },
+    {
+        "id": 7,
+        "nombre": "I Wanna Be Yours",
+        "artista": "Arctic Monkeys",
+        "duracion": "3:04",
+        "portada": "img/caratulas/IWanaBeYours.jpeg",
+        "cancion": "mp3/I Wanna Be Yours.mp3"
     }
 ]

@@ -154,3 +154,23 @@ function formatearTiempo(segundos) {
     const seg = Math.floor(segundos % 60);
     return `${min}:${seg < 10 ? "0" + seg : seg}`;
 }
+
+
+// Pasar a la siguiente canción cuando termine
+reproductor.addEventListener("ended", () => {
+    indice = (indice === canciones.length - 1) ? 0 : indice + 1;
+    mostrarCanciones(indice);
+    reproducir();
+});
+
+//Actualiza el tiempo en la sección .duracion
+audio.addEventListener("timeupdate", () => {
+    barra.value = audio.currentTime;
+    tiempoActual.textContent = formatearTiempo(audio.currentTime);
+    
+    // AGREGAR esta línea para actualizar también en .duracion
+    const duracionElement = document.querySelector(".duracion p:first-child");
+    if (duracionElement) {
+        duracionElement.textContent = formatearTiempo(audio.currentTime);
+    }
+});
