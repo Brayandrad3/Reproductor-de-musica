@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Bootstrap CSS y Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <title>Reproductor de música</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <!-- Barra superior con iconos y título -->
+            <div class="barra">
+                <div class="col-md-3">
+                    <a href="index.html" id="icono1"><i class="bi bi-chevron-compact-down"></i></a>
+                </div>
+                <div class="col-md-6">
+                    <h1>Now Playing</h1>
+                </div>
+                <div class="col-md-3" id="libreria">
+                    <button id="icono2"><i class="bi bi-music-note-list"></i></button>
+                </div>
+            </div>
+
+            <!-- Lista de canciones oculta inicialmente -->
+            <div class="lista-canciones" style="display: none;"></div>
+
+            <!-- Imagen de la canción -->
+            <div class="imagen">
+                <div class="col-md-12">
+                    <!-- Aquí se cargará la carátula de la canción -->
+                </div>
+            </div>
+
+            <!-- Información de la canción actual -->
+            <div class="cancion">
+                <div class="col-md-3">
+                    <button id="icono1"><i class="bi bi-heart"></i></button>
+                </div>
+                <div class="col-md-6 titulo">
+                    <!-- Título y artista -->
+                </div>
+                <div class="col-md-3">
+                    <button id="icono2"><i class="bi bi-three-dots"></i></button>
+                </div>
+            </div>
+
+            <!-- Barra de progreso de la canción -->
+            <div class="tiempo">
+                <input type="range" id="barra-progreso" min="0" value="0">
+                <div class="duracion">
+                    <p id="tiempo-actual">0:00</p>
+                    <p id="tiempo-total">0:00</p>
+                </div>
+            </div>
+
+            <!-- Controles de reproducción -->
+            <div class="botones">
+                <div class="col-md-2">
+                    <button id="boton1"><i class="bi bi-shuffle"></i></button>
+                </div>
+                <div class="col-md-2">
+                    <button id="back"><i class="bi bi-skip-start-fill"></i></button>
+                </div>
+                <div class="col-md-4">
+                    <button id="circulo"><i class="bi bi-caret-right-fill"></i></button>
+                </div>
+                <div class="col-md-2">
+                    <button id="next"><i class="bi bi-skip-end-fill"></i></button>
+                </div>
+                <div class="col-md-2">
+                    <button id="boton1"><i class="bi bi-repeat"></i></button>
+                </div>
+            </div>
+
+            <!-- Menú inferior -->
+            <div class="menu">
+                <button id="home">
+                    <i class="bi bi-house-door"></i>
+                    <span>Home</span>
+                </button>
+
+                <button>
+                    <i class="bi bi-search"></i>
+                    <span>Search</span>
+                </button>
+
+                <button id="libreria">
+                    <i class="bi bi-collection-play"></i>
+                    <span>Library</span>
+                </button>
+
+                <button>
+                    <i class="bi bi-fire"></i>
+                    <span>Hotlist</span>
+                </button>
+            </div>
+
+            <!-- Reproductor de audio -->
+            <audio id="reproductor"></audio>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
